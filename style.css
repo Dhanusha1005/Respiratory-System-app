@@ -1,0 +1,304 @@
+:root {
+    --bg-color: #f0f4f8;
+    --text-primary: #102a43;
+    --text-secondary: #486581;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    
+    --primary-blue: #0077b6;
+    --primary-blue-hover: #023e8a;
+    --primary-teal: #20c997;
+    --primary-teal-hover: #12b886;
+    
+    --success: #2ecc71;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+    
+    --border-radius: 16px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px 40px;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: transform 0.3s ease;
+}
+
+.card.hidden, .result.hidden {
+    display: none;
+}
+
+.analysis-card {
+    flex: 1;
+}
+
+.analysis-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #edf2f7;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.card-header p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.before-header h2 { color: var(--primary-blue); }
+.after-header h2 { color: var(--primary-teal); }
+.trend-header h2 { color: #8e44ad; }
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.value-badge {
+    background: #edf2f7;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.file-input {
+    width: 100%;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.slider {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    outline: none;
+}
+
+/* Added to fix slider thumb appearance issue */
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider.before-slider::-webkit-slider-thumb {
+    background: var(--primary-blue);
+}
+
+.slider.after-slider::-webkit-slider-thumb {
+    background: var(--primary-teal);
+}
+
+.slider.neutral-slider::-webkit-slider-thumb {
+    background: #95a5a6;
+}
+
+.styled-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.run-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.before-btn {
+    background: #3498db;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+.before-btn:hover { background: #2980b9; }
+.before-btn:disabled { background: #95a5a6; cursor: not-allowed; box-shadow: none; }
+
+.after-btn {
+    background: #1abc9c;
+    box-shadow: 0 4px 15px rgba(26, 188, 156, 0.4);
+}
+.after-btn:hover { background: #16a085; }
+.after-btn:disabled { background: #95a5a6; cursor: not-allowed; box-shadow: none; }
+
+.result {
+    margin-top: 25px;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+#afterResult {
+    border-left-color: var(--primary-teal);
+}
+
+.result h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px; /* Added spacing to make rows wider */
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.result-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.result-item .label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.result-item .value {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Trend Section */
+.trend-section {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.trend-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.chart-container {
+    flex: 2;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.trend-report {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.report-card h4 {
+    margin: 0 0 10px 0;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.huge-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.badge.good { background: #e8f5e9; color: #2e7d32; }
+.badge.moderate { background: #fff3e0; color: #ef6c00; }
+.badge.poor { background: #ffebee; color: #c62828; }

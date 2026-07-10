@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respiratory Health Monitoring System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-header">
+        <h1>Respiratory Health Monitoring Dashboard</h1>
+        <p>Advanced diagnostic analysis and trend tracking</p>
+    </div>
+
+    <div class="container">
+        <!-- BEFORE MEDICATION -->
+        <div class="card analysis-card">
+            <div class="card-header before-header">
+                <h2>1. Before Medication</h2>
+                <p>Initial state assessment</p>
+            </div>
+            
+            <div class="input-group">
+                <label for="beforeAudio">Upload Cough Sound (.wav)</label>
+                <input type="file" id="beforeAudio" accept=".wav" class="file-input">
+            </div>
+
+            <div class="input-group">
+                <label for="beforeIntensity">Lung Intensity Before Medication: <span id="beforeVal" class="value-badge">50</span></label>
+                <input type="range" id="beforeIntensity" min="0" max="100" value="50" class="slider before-slider">
+            </div>
+
+            <div class="input-group">
+                <label for="frequency">Cough Frequency per Hour: <span id="freqVal" class="value-badge">5</span></label>
+                <input type="range" id="frequency" min="0" max="20" value="5" class="slider neutral-slider">
+            </div>
+
+            <div class="input-group">
+                <label for="wheeze">Wheeze Level</label>
+                <select id="wheeze" class="styled-select">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <button onclick="runBefore()" class="run-btn before-btn">Run Before Medication Analysis</button>
+
+            <div id="beforeResult" class="result hidden">
+                <h3>Analysis Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Severity (Model)</span>
+                        <span class="value" id="resBeforeSeverity">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Lung Intensity Class</span>
+                        <span class="value" id="resBeforeIntensityClass">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Risk Level</span>
+                        <span class="value" id="resBeforeRisk">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AFTER MEDICATION -->
+        <div class="card analysis-card">
+            <div class="card-header after-header">
+                <h2>2. After Medication</h2>
+                <p>Post-treatment assessment</p>
+            </div>
+            
+            <div class="input-group">
+                <label for="afterAudio">Upload Cough Sound (.wav)</label>
+                <input type="file" id="afterAudio" accept=".wav" class="file-input">
+            </div>
+
+            <div class="input-group">
+                <label for="afterIntensity">Lung Intensity After Medication: <span id="afterVal" class="value-badge">30</span></label>
+                <input type="range" id="afterIntensity" min="0" max="100" value="30" class="slider after-slider">
+            </div>
+
+            <button onclick="runAfter()" class="run-btn after-btn">Run After Medication Analysis</button>
+
+            <div id="afterResult" class="result hidden">
+                <h3>Analysis Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Severity (Model)</span>
+                        <span class="value" id="resAfterSeverity">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Lung Intensity Class</span>
+                        <span class="value" id="resAfterIntensityClass">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TREND ANALYSIS -->
+    <div class="trend-section hidden card" id="trendSection">
+        <div class="card-header trend-header">
+            <h2>Trend Analysis & Insights</h2>
+            <p>Comparative progress report</p>
+        </div>
+        
+        <div class="trend-content">
+            <div class="chart-container">
+                <canvas id="trendChart" height="200"></canvas>
+            </div>
+            
+            <div class="trend-report">
+                <div class="report-card metric-improvement">
+                    <h4>Improvement</h4>
+                    <div class="huge-value" id="trendImprovement">--%</div>
+                </div>
+                <div class="report-card metric-response">
+                    <h4>Medication Response</h4>
+                    <div class="badge" id="trendResponse">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
